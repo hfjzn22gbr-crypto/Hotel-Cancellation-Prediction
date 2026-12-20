@@ -1,0 +1,105 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel | Three decisions</title><style>body{max-width:820px;margin:7% auto;padding:5%;font:18px/1.6 Arial;color:#153651}h1{color:#057569}table{width:100%;border-collapse:collapse}td,th{padding:10px;text-align:left;border-bottom:1px solid #abcdcf}tr:hover{background:#d8f4ef}</style>
+<h1>Which bookings need a call?</h1><p>Keep the other fields at their training medians or modes. Compare the first two rows to isolate lead time. Compare the last two to isolate the daily rate.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>lead_time</th>
+      <th>adr</th>
+      <th>risk_score</th>
+      <th>follow_up</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>90.0</td>
+      <td>0.2008</td>
+      <td>Standard</td>
+    </tr>
+    <tr>
+      <td>90</td>
+      <td>90.0</td>
+      <td>0.4091</td>
+      <td>Confirm</td>
+    </tr>
+    <tr>
+      <td>90</td>
+      <td>150.0</td>
+      <td>0.4117</td>
+      <td>Confirm</td>
+    </tr>
+  </tbody>
+</table><p>Threshold from validation: 0.24. A flag prompts a confirmation call only.</p><details><summary>View the reference booking</summary><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>hotel</th>
+      <td>City Hotel</td>
+    </tr>
+    <tr>
+      <th>market_segment</th>
+      <td>Online TA</td>
+    </tr>
+    <tr>
+      <th>customer_type</th>
+      <td>Transient</td>
+    </tr>
+    <tr>
+      <th>reserved_room_type</th>
+      <td>A</td>
+    </tr>
+    <tr>
+      <th>meal</th>
+      <td>BB</td>
+    </tr>
+    <tr>
+      <th>arrival_date_month</th>
+      <td>October</td>
+    </tr>
+    <tr>
+      <th>lead_time</th>
+      <td>58.0</td>
+    </tr>
+    <tr>
+      <th>adr</th>
+      <td>86.4</td>
+    </tr>
+    <tr>
+      <th>adults</th>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>children</th>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>babies</th>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>stays_in_week_nights</th>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>stays_in_weekend_nights</th>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>is_repeated_guest</th>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>previous_cancellations</th>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>previous_bookings_not_canceled</th>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table></details>
