@@ -8,5 +8,6 @@ Pillow==13.0.0
 streamlit>=1.50,<2
 jupyterlab>=4,<5
 shap>=0.46,<1
+matplotlib>=3.8
 
 # Python 3.13.18
