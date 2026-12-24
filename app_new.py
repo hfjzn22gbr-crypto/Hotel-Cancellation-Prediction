@@ -615,64 +615,59 @@ with xai_tab:
     st.divider()
     st.divider()
 
-st.subheader('3. Domain Knowledge Comparison')
+    st.divider()
 
-st.write(
-    'The model explanations can be compared with common hotel '
-    'booking patterns and domain knowledge.'
-)
+    st.subheader('3. Domain Knowledge Comparison')
 
-domain_comparison = pd.DataFrame({
-    'Feature': [
-        'Lead Time',
-        'Previous Cancellations',
-        'Market Segment',
-        'ADR',
-        'Repeated Guest'
-    ],
-    'Domain Knowledge': [
-        'Longer booking lead times may be associated with changes in plans.',
-        'Previous cancellations may indicate a history of booking changes.',
-        'Different customer segments may show different booking behaviors.',
-        'Daily room rates may influence booking decisions.',
-        'Returning guests may have different booking patterns.'
-    ],
-    'Interpretation': [
-        'Compare with SHAP results.',
-        'Compare with SHAP results.',
-        'Compare with SHAP results.',
-        'Compare with SHAP results.',
-        'Compare with SHAP results.'
-    ]
-})
+    st.write(
+        'Compare the model explanations with common hotel booking patterns.'
+    )
 
-st.dataframe(domain_comparison, use_container_width=True)
+    domain_comparison = pd.DataFrame({
+        'Feature': [
+            'Lead Time',
+            'Previous Cancellations',
+            'Market Segment',
+            'ADR',
+            'Repeated Guest'
+        ],
+        'Domain Knowledge': [
+            'Longer lead times may be associated with changes in plans.',
+            'Previous cancellations may indicate booking history patterns.',
+            'Customer segments may have different booking behaviors.',
+            'Daily rates may influence booking decisions.',
+            'Returning guests may have different booking patterns.'
+        ],
+        'What to Check': [
+            'Check its SHAP contribution.',
+            'Check its SHAP contribution.',
+            'Check its SHAP contribution.',
+            'Check its SHAP contribution.',
+            'Check its SHAP contribution.'
+        ]
+    })
 
-st.caption(
-    'These are domain-informed hypotheses, not guaranteed relationships. '
-    'Actual effects should be checked against the model explanations.'
-)
+    st.dataframe(domain_comparison, use_container_width=True)
 
-st.divider()
+    st.caption(
+        'These are domain-informed hypotheses, not proven causal relationships. '
+        'Compare them with the actual SHAP results.'
+    )
 
-st.subheader('4. Bias and Limitations')
+    st.divider()
 
-st.markdown("""
-- **Historical Bias:** The model learns from historical booking data,
-  which may contain past patterns and biases.
-- **Data Limitations:** Missing or inaccurate booking information
-  can affect prediction quality.
-- **Model Limitations:** Predictions are estimates, not guaranteed outcomes.
-- **SHAP Limitations:** SHAP explains model behavior, not real-world causation.
-- **Fairness:** Model performance may differ across hotel or customer groups.
-- **Human Review:** Staff should review flagged bookings instead of
-  automatically canceling reservations.
-""")
+    st.subheader('4. Bias and Limitations')
 
-st.warning(
-    'The model is a decision-support tool and should not be used '
-    'as the only basis for booking cancellation decisions.'
-)
+    st.markdown("""
+    - **Historical Bias:** Historical booking data may contain existing biases.
+    - **Data Limitations:** Missing or inaccurate data can affect predictions.
+    - **Model Limitations:** Predictions are estimates, not guaranteed outcomes.
+    - **SHAP Limitations:** SHAP explains model behavior, not real-world causes.
+    - **Fairness:** Model performance may differ across hotel or customer groups.
+    - **Human Review:** Staff must review flagged bookings.
+    """)
+
+    st.warning(
         'Decision support only: never cancel a reservation automatically '
         'based on a model score or explanation.'
     )
