@@ -3,6 +3,8 @@ import joblib, sklearn
 import streamlit as st
 import numpy as np
 import pandas as pd
+import shap
+import matplotlib.pyplot as plt
 
 CAT = ['hotel','market_segment','customer_type','reserved_room_type','meal','arrival_date_month']
 NUM = ['lead_time','adr','adults','children','babies','stays_in_week_nights',
