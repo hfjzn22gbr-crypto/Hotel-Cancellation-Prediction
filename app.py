@@ -6,6 +6,13 @@ import pandas as pd
 import shap
 import matplotlib.pyplot as plt
 
+import runpy
+from pathlib import Path
+
+new_app = Path(__file__).parent / "app_new.py"
+runpy.run_path(str(new_app), run_name="__main__")
+
+
 CAT = ['hotel','market_segment','customer_type','reserved_room_type','meal','arrival_date_month']
 NUM = ['lead_time','adr','adults','children','babies','stays_in_week_nights',
        'stays_in_weekend_nights','is_repeated_guest','previous_cancellations',
