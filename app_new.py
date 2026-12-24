@@ -94,43 +94,96 @@ def validate_row(row, model_bundle):
 
 
 def make_shap_explanation(model_bundle, booking, background):
-    """
-    Explain the saved pipeline's cancellation score with SHAP permutation.
-    The prediction function accepts raw input columns and applies the
-    project's feature engineering before calling the trained pipeline.
-    """
-    background = background[CAT + NUM].copy()
-    background = background.dropna()
+    """Generate SHAP explanations using numeric encoding for mixed data."""
+
+    background = background[CAT + NUM].dropna().copy()
 
     if len(background) == 0:
-        raise ValueError("No usable background rows were found in hotel_bookings.csv.")
+        raise ValueError("No usable background rows were found.")
 
-    background = background.sample(
+    # Include the booking categories in the encoding.
+    category_levels = {}
+
+    for column in CAT:
+        values = pd.concat([
+            background[column].astype(str),
+            booking[column].astype(str)
+        ]).unique().tolist()
+
+        category_levels[column] = values
+
+    # Convert categorical and numerical columns to numeric values.
+    def encode(frame):
+        result = pd.DataFrame(index=frame.index)
+
+        for column in CAT:
+            mapping = {
+                value: index
+                for index, value in enumerate(category_levels[column])
+            }
+            result[column] = (
+                frame[column].astype(str).map(mapping).astype(float)
+            )
+
+        for column in NUM:
+            result[column] = pd.to_numeric(
+                frame[column], errors='raise'
+            ).astype(float)
+
+        return result[CAT + NUM]
+
+    # Decode SHAP's numeric input back to the original categories.
+    def prediction_function(values):
+        frame = pd.DataFrame(
+            np.asarray(values),
+            columns=CAT + NUM
+        )
+
+        for column in CAT:
+            levels = category_levels[column]
+            indexes = np.rint(
+                frame[column].to_numpy()
+            ).astype(int)
+
+            indexes = np.clip(indexes, 0, len(levels) - 1)
+
+            frame[column] = [
+                levels[index] for index in indexes
+            ]
+
+        for column in NUM:
+            frame[column] = frame[column].astype(float)
+
+        return score(model_bundle, frame[CAT + NUM])
+
+    background_sample = background.sample(
         n=min(20, len(background)),
         random_state=42
     )
 
-    def prediction_function(values):
-        if isinstance(values, pd.DataFrame):
-            frame = values.copy()
-        else:
-            frame = pd.DataFrame(values, columns=CAT + NUM)
-
-        frame = frame[CAT + NUM].copy()
-        return score(model_bundle, frame)
+    encoded_background = encode(background_sample)
+    encoded_booking = encode(booking[CAT + NUM])
 
     explainer = shap.Explainer(
         prediction_function,
-        background,
-        algorithm='permutation'
+        encoded_background,
+        algorithm='permutation',
+        feature_names=CAT + NUM
     )
 
-    # Permutation SHAP needs at least 2 * number_of_features + 1 evaluations.
     explanation = explainer(
-        booking[CAT + NUM],
+        encoded_booking,
         max_evals=2 * len(CAT + NUM) + 1
     )
-    return explanation
+
+    # Restore the original booking values for readable explanations.
+    return shap.Explanation(
+        values=explanation.values,
+        base_values=explanation.base_values,
+        data=booking[CAT + NUM].to_numpy(dtype=object),
+        feature_names=CAT + NUM
+    )
+
 
 
 ROOT = Path(__file__).resolve().parent
