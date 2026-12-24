@@ -99,7 +99,11 @@ with board:
     st.subheader('Held-out bookings · April–August 2017')
     a=pd.read_csv(ROOT/'audit.csv').rename(columns={'actual':TARGET,'decision':'predicted'})
     a['booked']=pd.to_datetime(a.booked)
-    hotel=st.selectbox('Hotel',['All']+sorted(a.hotel.unique()))
+    hotel = st.selectbox(
+    'Hotel',
+    ['All'] + sorted(a.hotel.unique()),
+    key='historical_dashboard_hotel'
+)
     if hotel!='All':
         a=a[a.hotel==hotel]
     k=st.columns(4)
