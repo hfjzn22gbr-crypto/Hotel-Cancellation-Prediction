@@ -613,21 +613,66 @@ with xai_tab:
                 st.exception(error)
 
     st.divider()
-    st.subheader('3. How to interpret the results')
+    st.divider()
 
-    st.markdown(
-        """
-        - **Global Feature Importance:** shows which features the model relied on most across validation folds.
-        - **SHAP:** explains how each feature contributes to one booking's model score relative to the SHAP baseline.
-        - **Positive SHAP value:** pushes the cancellation score higher.
-        - **Negative SHAP value:** pushes the cancellation score lower.
-        - **Sensitivity explanation:** compares the current booking with training-reference values one input at a time.
+st.subheader('3. Domain Knowledge Comparison')
 
-        These explanations describe model behavior, not proof of cause or certainty about a guest's future action.
-        """
-    )
+st.write(
+    'The model explanations can be compared with common hotel '
+    'booking patterns and domain knowledge.'
+)
 
-    st.warning(
+domain_comparison = pd.DataFrame({
+    'Feature': [
+        'Lead Time',
+        'Previous Cancellations',
+        'Market Segment',
+        'ADR',
+        'Repeated Guest'
+    ],
+    'Domain Knowledge': [
+        'Longer booking lead times may be associated with changes in plans.',
+        'Previous cancellations may indicate a history of booking changes.',
+        'Different customer segments may show different booking behaviors.',
+        'Daily room rates may influence booking decisions.',
+        'Returning guests may have different booking patterns.'
+    ],
+    'Interpretation': [
+        'Compare with SHAP results.',
+        'Compare with SHAP results.',
+        'Compare with SHAP results.',
+        'Compare with SHAP results.',
+        'Compare with SHAP results.'
+    ]
+})
+
+st.dataframe(domain_comparison, use_container_width=True)
+
+st.caption(
+    'These are domain-informed hypotheses, not guaranteed relationships. '
+    'Actual effects should be checked against the model explanations.'
+)
+
+st.divider()
+
+st.subheader('4. Bias and Limitations')
+
+st.markdown("""
+- **Historical Bias:** The model learns from historical booking data,
+  which may contain past patterns and biases.
+- **Data Limitations:** Missing or inaccurate booking information
+  can affect prediction quality.
+- **Model Limitations:** Predictions are estimates, not guaranteed outcomes.
+- **SHAP Limitations:** SHAP explains model behavior, not real-world causation.
+- **Fairness:** Model performance may differ across hotel or customer groups.
+- **Human Review:** Staff should review flagged bookings instead of
+  automatically canceling reservations.
+""")
+
+st.warning(
+    'The model is a decision-support tool and should not be used '
+    'as the only basis for booking cancellation decisions.'
+)
         'Decision support only: never cancel a reservation automatically '
         'based on a model score or explanation.'
     )
