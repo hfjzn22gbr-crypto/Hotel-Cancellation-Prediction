@@ -612,8 +612,7 @@ with xai_tab:
                 )
                 st.exception(error)
 
-    st.divider()
-    st.divider()
+    
 
     st.divider()
 
